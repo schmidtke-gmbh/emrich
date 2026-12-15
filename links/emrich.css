@@ -36,221 +36,182 @@ body {
 a { text-decoration: none; color: inherit; touch-action: manipulation }
 a:focus-visible { outline: 3px solid #ffdc8d; outline-offset: 4px }
 .buehne:not(.tor) {
-  display: grid;
-  position: relative;
-  isolation: isolate;
-  overflow: clip;
-  width: 100%;
-  max-width: 576px;
-  margin: 0 auto;
-  padding: calc(env(safe-area-inset-top) + clamp(16px,5vw,25px)) clamp(13px,4.2vw,24px) max(env(safe-area-inset-bottom),12px);
-  grid-template-areas: 'profil' 'links' 'fuss';
+  width: 100%; max-width: 550px; margin: 0 auto; position: relative; isolation: isolate;
+  padding: calc(env(safe-area-inset-top) + 10px) clamp(12px,4vw,20px) max(env(safe-area-inset-bottom),12px);
+  display: grid; grid-template-areas: "profil" "praxis" "medien" "fuss";
   grid-template-columns: minmax(0,1fr);
 }
-/* Das Porträt und der Pinselkreis sind ein Originalmotiv der Praxis. */
 .kopf {
-  grid-area: profil;
-  position: relative;
-  margin: 0;
-  padding: clamp(14px,4.5vw,26px) 0 0 6px;
-  text-align: left;
+  grid-area: profil; position: relative; isolation: isolate; overflow: hidden;
+  padding: 13px 0 15px 4px; text-align: left; margin-inline: 0 -8px;
 }
 .kopf img.avatar {
-  position: absolute;
-  pointer-events: none;
-  right: -12%;
-  top: -4%;
-  width: 73%;
-  height: auto;
-  aspect-ratio: 1;
-  object-fit: contain;
-  box-shadow: none;
-  border-radius: 0;
-  z-index: -1;
-  margin: 0;
-  mask-image: linear-gradient(black 69%,transparent 99%);
+  position: absolute; z-index: -1; right: -7.5%; top: -4%; display: block;
+  width: 58%; aspect-ratio: 1; height: auto; margin: 0; pointer-events: none;
+  object-fit: contain; box-shadow: none; border-radius: 0;
+  mask-image: linear-gradient(black 58%,transparent 81%);
 }
 .kopf img.avatar:not([src$="/reset/tobias.webp"]):not([src$="/assets/tobias.webp"]) {
-  width: 43%; right: 2%; top: 8%; object-fit: cover; border-radius: 50%; mask-image: none;
+  width: 35%; right: 3%; top: 8%; object-fit: cover; border-radius: 50%; mask-image: none;
   box-shadow: 0 0 0 3px var(--gold);
 }
 .kopf h1 {
-  margin: 0; width: min-content;
-  display: block; color: white;
-  font: 750 clamp(2.15rem,10.3vw,3.8rem)/.99 var(--head);
-  letter-spacing: -.052em;
+  margin: 0; display: block; color: white; width: fit-content; max-width: 63%;
+  letter-spacing: -.05em; font: 760 clamp(1.42rem,7.25vw,2.4rem)/1.02 var(--head);
 }
 .kopf .reset {
-  display: block;
-  width: 100%;
-  background: linear-gradient(#c4b183,#c4b183) right center / 28% 1px no-repeat;
-  color: #dec58c;
-  margin-top: .68em;
-  letter-spacing: .29em;
-  font: 700 clamp(.82rem,3.88vw,1.42rem)/1.1 var(--head);
+  display: block; color: #dec58c; margin-top: 7px; letter-spacing: .3em;
+  font: 700 clamp(.73rem,3.3vw,.92rem)/1.1 var(--head);
+  background: linear-gradient(var(--gold),var(--gold)) right center / 52% 1px no-repeat;
 }
 .kopf .bio {
-  width: 54%; margin: 12px 0 0; color: #edf2fb;
-  font: 400 clamp(.82rem,3.72vw,1.12rem)/1.4 var(--body);
-  opacity: 1; text-wrap: pretty; white-space: pre-line;
+  width: 56%; margin: 10px 0 0; color: #edf2fb; opacity: 1;
+  font: 400 clamp(.79rem,3.68vw,1.05rem)/1.32 var(--body); text-wrap: pretty;
 }
 .buehne .soziale {
-  display: flex;
-  gap: clamp(5px,1.8vw,11px);
-  justify-content: flex-start;
-  align-items: center;
-  margin: clamp(12px,3.8vw,20px) 0 22px -2px;
-  padding: 0;
+  display: flex; gap: 5px; justify-content: flex-start; align-items: center;
+  margin: 9px 0 0 -2px; padding: 0;
 }
 .buehne .soziale a {
-  width: 44px; height: 44px;
-  display: grid; place-items: center;
-  background: #ffffff0f;
-  border: 1px solid #ffffff50; border-radius: 50%; color: white;
-  transition: background-color .18s, transform .18s;
+  width: 44px; height: 44px; color: white; border-radius: 50%;
+  display: grid; place-items: center; position: relative; transition: background .16s;
 }
-.soziale svg { width: 20px; height: 20px }
-.soziale a[aria-label="YouTube"] svg { width: 23px; height: 23px }
+.soziale a::before {
+  content: ""; position: absolute; inset: 2px; background: #ffffff0f;
+  border: 1px solid #ffffff50; border-radius: 50%;
+}
+.soziale svg { width: 19px; height: 19px }
+.soziale a[aria-label="YouTube"] svg { width: 22px; height: 22px }
 .liste { display: contents }
-.em-auswahl {
-  grid-area: links;
-  display: grid; grid-template-columns: minmax(0,1fr);
-  gap: clamp(18px,4vw,25px);
-  align-content: start; min-width: 0;
-}
-.em-auswahl .em-kopf {
-  position: absolute; width: 1px; height: 1px;
-  margin: 0; clip-path: inset(50%); overflow: hidden;
+.em-angebote {
+  grid-area: praxis; display: grid; gap: 11px; grid-template-columns: minmax(0,1fr);
 }
 .liste .knopf.em {
-  color: var(--navy); background: white; border-radius: var(--radius);
-  display: block; margin: 0; padding: 0; text-align: left; min-height: 0;
-  box-shadow: 0 8px 26px -10px #000b1b66;
-  transition: transform .2s, box-shadow .2s;
+  color: var(--navy); display: block; padding: 0; margin: 0; min-height: 0;
+  background: transparent; text-align: left; border-radius: var(--radius);
+  transition: background .2s, transform .2s; word-break: normal;
 }
-.em-eintrag {
-  display: grid;
-  grid-template-columns: auto minmax(0,1fr) auto;
-  grid-template-rows: auto 1fr;
-  align-items: center; position: relative; height: 100%;
-  border-radius: inherit; overflow: hidden;
+.em-eintrag, .em-fahne {
+  display: flex; align-items: center; gap: 13px;
+  min-width: 0; border-radius: inherit; overflow: hidden;
 }
-.em-film, .em-praxis > img {
-  grid-area: 1/1/2/-1; display: block; width: 100%;
-  aspect-ratio: 16/9; overflow: hidden;
-}
-.em-praxis > img { object-fit: cover; object-position: center 27% }
-.em-film { background: var(--deep) }
-.em-film img {
-  display: block; width: 100%; height: 100%; object-fit: contain;
-}
-.em-play { display: none }
-.em-typ {
-  display: grid; place-items: center; color: #d51214;
-  grid-area: 2/1/3/2; margin-left: 16px;
-}
-.em-typ svg { width: 26px; height: 26px }
-.em-praxis .em-typ { color: #92733d }
-.em-text { min-width: 0; grid-area: 2/2/3/3; padding: 15px 12px 16px }
+.em-text { display: block; min-width: 0; flex: 1 }
 .em-titel, .em-sub { display: block; overflow-wrap: anywhere; text-wrap: pretty }
-.em-titel {
-  color: inherit; font: 700 clamp(1.02rem,4.35vw,1.22rem)/1.22 var(--head);
-  letter-spacing: -.032em;
+.em-titel { font: 710 clamp(.96rem,4.14vw,1.14rem)/1.23 var(--head); letter-spacing: -.033em }
+.em-sub { color: var(--muted); font: 400 clamp(.8rem,3.56vw,.97rem)/1.28 var(--body); margin-top: 4px }
+.em-pfeil { display: block; width: 21px; height: 21px; flex: none; transition: transform .18s }
+.em-praxis { display: block; background: linear-gradient(106deg,#ecd8a9,#c4b183) }
+.em-praxis > img { display: block; width: 100%; aspect-ratio: 2.85; object-fit: cover; object-position: center 0 }
+.em-fahne { padding: 13px 17px 14px; color: var(--deep) }
+.em-fahne .em-titel { font-size: clamp(1.04rem,4.65vw,1.31rem) }
+.em-fahne .em-sub { color: #203856; margin-top: 3px }
+.em-fahne .em-pfeil { width: 24px; height: 24px }
+.em-termin, .em-labor { padding: 12px 15px 12px 13px; background: #fffaf0 }
+.em-symbol {
+  width: 43px; height: 43px; flex: none; display: grid; place-items: center;
+  border-radius: 50%; color: #805c1e; background: #f3e6cb;
 }
-.em-sub {
-  margin-top: 5px; font: 400 clamp(.89rem,3.8vw,1.04rem)/1.32 var(--body);
-  color: var(--muted);
+.em-symbol svg { width: 24px; height: 24px }
+.em-labor { background: #ddecf4 }
+.em-labor .em-symbol { color: #164b74; background: #c4deed }
+.em-medien {
+  grid-area: medien; align-self: stretch; margin-top: 20px; border-radius: var(--radius);
+  display: flex; flex-direction: column; background: #fff;
 }
-.em-pfeil {
-  width: 21px; height: 21px; color: var(--navy);
-  grid-area: 2/3/3/4; margin-right: 16px; transition: transform .2s;
+.em-kanal { padding: 17px 14px; gap: 9px; color: var(--deep) }
+.em-kanal > svg:first-child { width: 28px; height: 28px; flex: none; color: #d51214 }
+.em-kanal .em-titel { font-size: clamp(.98rem,4.16vw,1.16rem) }
+.em-kanal .em-sub { margin: 0 0 0 auto; color: #244e78; font-weight: 500; white-space: nowrap; font-size: .83rem }
+.em-kanal .em-pfeil { width: 17px; height: 17px; margin-left: -5px; color: #244e78 }
+.em-filme { display: grid; grid-template-columns: minmax(0,1fr); grid-auto-rows: 1fr; flex: 1; padding: 0 14px 3px }
+.em-filme .knopf.em { display: grid; border-top: 1px solid #dfe5ec; border-radius: 0; align-items: center }
+.em-medien a:focus-visible { outline: 3px solid #3571a4; outline-offset: -2px }
+.em-video { gap: 13px; padding: 12px 0; overflow: visible }
+.em-film {
+  width: 42%; aspect-ratio: 16 / 9; display: grid; flex-shrink: 0;
+  place-items: center; border-radius: 9px; overflow: hidden; background: var(--deep); color: white;
 }
-.em-praxis { background: var(--warm) }
-.em-auswahl .knopf:has(.em-kanal) { grid-column: 1/-1 }
-.em-kanal {
-  display: flex; background: linear-gradient(110deg,#ddc896,#c4b183);
-  justify-content: center; gap: 12px;
-  min-height: 58px; color: var(--deep); padding: 3px 14px;
-}
-.em-kanal .em-text { padding: 8px 0 }
-.em-kanal .em-titel { font-size: clamp(.95rem,4vw,1.1rem); letter-spacing: -.02em }
-.em-kanal > svg:first-child { width: 26px; height: 26px }
-.em-kanal .em-pfeil { display: none }
+.em-film img { display: block; width: 100%; height: 100%; object-fit: contain }
+.em-video .em-titel { font-size: clamp(.925rem,3.83vw,1.09rem); font-weight: 660; letter-spacing: -.023em; line-height: 1.28 }
+.em-video .em-sub { color: #52657e; margin-top: 7px; font-size: clamp(.73rem,3.21vw,.86rem); font-variant-numeric: tabular-nums }
 .buehne .fuss {
-  grid-area: fuss;
-  display: grid; justify-items: center; gap: 0;
-  color: #cad7e6; margin: 35px 0 0; opacity: 1;
-  font: 400 .86rem/1.2 var(--body);
+  grid-area: fuss; display: grid; justify-items: center; margin: 29px 0 0; opacity: 1;
+  color: #cad7e6; font: 400 .86rem/1.2 var(--body);
 }
 .fuss::before {
-  content: ""; display: block;
-  width: 140px; aspect-ratio: 470/124;
+  content: ""; display: block; width: 140px; aspect-ratio: 470/124;
   background: url("./assets/emrich.webp") center/contain no-repeat;
 }
 .buehne .fuss nav { display: flex; justify-content: center; gap: 22px; margin-top: 8px }
 .buehne .fuss a { display: grid; place-items: center; min-height: 44px; padding: 0 6px }
-@media (max-width: 369px) {
-  .kopf .bio { width: 54%; font-size: clamp(.74rem,3.7vw,.85rem) }
-  .em-typ { margin-left: 12px }
-  .em-typ svg { width: 21px; height: 21px }
-  .em-eintrag .em-text { padding: 13px 10px }
-  .em-pfeil { width: 17px; margin-right: 12px }
-  .em-sub { font-size: .85rem }
-  .em-kanal { padding: 0 10px }
+@media (max-width: 360px) {
+  .kopf { padding: 7px 0 10px 2px }
+  .kopf .bio { margin-top: 7px }
+  .kopf img.avatar { top: 1% }
+  .buehne .soziale { margin-top: 5px }
+  .em-angebote { gap: 9px }
+  .em-fahne, .em-termin, .em-labor { padding: 11px; gap: 9px }
+  .em-symbol { width: 36px; height: 36px }
+  .em-symbol svg { width: 21px; height: 21px }
+  .em-pfeil { width: 18px; height: 18px }
+  .em-medien { margin-top: 15px }
+  .em-kanal { gap: 6px; padding: 14px 10px }
+  .em-kanal .em-sub { font-size: .76rem }
+  .em-kanal .em-titel { font-size: .9rem }
+  .em-kanal > svg:first-child { width: 22px; height: 22px }
+  .em-filme { padding: 0 10px }
+  .em-video { gap: 10px }
+  .em-video .em-titel { font-size: .87rem }
+  .em-video .em-sub { font-size: .71rem; margin-top: 4px }
 }
-@media (min-width: 800px) {
+@media (min-width: 460px) {
+  .kopf { padding: 22px 0 20px 6px }
+  .kopf img.avatar { max-width: 262px; right: -6%; top: -6px }
+  .em-angebote { gap: 13px }
+  .em-termin, .em-labor { padding: 14px 19px 14px 16px; gap: 15px }
+  .em-fahne { padding: 15px 21px 16px }
+  .em-filme { padding: 0 20px 3px }
+  .em-video { gap: 18px; padding: 16px 0 }
+  .em-kanal { gap: 12px; padding: 19px 20px }
+  .em-kanal .em-sub { font-size: .94rem }
+  .em-kanal > svg:first-child { width: 32px; height: 32px }
+}
+@media (min-width: 860px) {
   body { background: radial-gradient(ellipse 75% 650px at 20% 20%,#1d4571,transparent 70%), linear-gradient(135deg,#032854,#022146 78%) }
   .buehne:not(.tor) {
-    max-width: 1220px;
-    grid-template-columns: minmax(0,.84fr) minmax(0,2fr);
-    grid-template-areas: "profil links" "fuss fuss";
-    column-gap: clamp(24px,4vw,72px); padding: clamp(34px,5vw,64px) 36px 35px;
+    max-width: 1120px; padding: clamp(28px,5vh,66px) 36px 16px;
+    grid-template-columns: minmax(0,.91fr) minmax(0,1.09fr);
+    grid-template-areas: "profil medien" "praxis medien" "fuss fuss";
+    column-gap: clamp(26px,4vw,54px);
   }
-  .kopf { text-align: center; padding: 0; align-self: center }
-  .kopf img.avatar {
-    position: relative; display: block; width: 121%;
-    margin: -7% 0 -12% 50%; right: auto; top: auto;
-    transform: translateX(-49%);
-    mask-image: linear-gradient(black 61%,transparent 89%);
-  }
-  .kopf img.avatar:not([src$="/reset/tobias.webp"]):not([src$="/assets/tobias.webp"]) {
-    width: 58%; margin: 0 auto 30px; transform: none;
-  }
-  .kopf h1 {
-    width: 100%; font-size: clamp(1.65rem,3.22vw,2.72rem);
-    letter-spacing: -.05em;
-  }
-  .kopf .reset {
-    width: 185px; font-size: 1rem; margin: .97em auto 0;
-    letter-spacing: .33em; padding-left: .33em;
-    background: linear-gradient(var(--gold),var(--gold)) left center / 21% 1px no-repeat,
-                linear-gradient(var(--gold),var(--gold)) right center / 21% 1px no-repeat;
-  }
-  .kopf .bio { width: 100%; font-size: clamp(.98rem,1.4vw,1.125rem); margin: 17px auto 0 }
-  .buehne .soziale { justify-content: center; margin: 20px 0 0; gap: 13px }
-  .em-auswahl { grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,1.8vw,24px) }
-  .em-titel { font-size: clamp(1.01rem,1.45vw,1.145rem) }
-  .em-sub { font-size: clamp(.88rem,1.18vw,.98rem) }
-  .buehne .fuss {
-    grid-template-columns: 1fr 1fr; align-items: center;
-    justify-items: start; width: 100%;
-    margin: 46px 0 0; padding-top: 22px; border-top: 1px solid #ffffff29;
-  }
+  .kopf { padding: 10px 0 19px 5px; align-self: center }
+  .kopf h1 { font-size: clamp(1.78rem,3.28vw,2.34rem) }
+  .kopf img.avatar { width: 58%; right: -7.5%; top: -7% }
+  .kopf .bio { font-size: clamp(.92rem,1.55vw,1.04rem) }
+  .em-praxis > img { aspect-ratio: 2.57 }
+  .em-titel { font-size: clamp(.96rem,1.63vw,1.12rem) }
+  .em-sub { font-size: clamp(.84rem,1.35vw,.96rem) }
+  .em-fahne .em-titel { font-size: clamp(1.09rem,1.85vw,1.31rem) }
+  .em-medien { margin-top: 0; box-shadow: 0 12px 35px -22px #00112f }
+  .em-kanal { padding: 20px 22px; gap: 13px }
+  .em-kanal .em-titel { font-size: clamp(1.16rem,2vw,1.39rem) }
+  .em-kanal .em-sub { font-size: .95rem }
+  .em-kanal > svg:first-child { width: 36px; height: 36px }
+  .em-filme { padding: 0 22px 4px }
+  .em-film { width: 44% }
+  .em-video { padding: 11px 0 }
+  .em-video .em-titel { font-size: clamp(.97rem,1.68vw,1.12rem) }
+  .em-video .em-sub { font-size: .86rem }
+  .buehne .fuss { grid-template-columns: 1fr 1fr; align-items: center; justify-items: start; width: 100%; margin-top: 32px; padding-top: 18px; border-top: 1px solid #ffffff29 }
   .buehne .fuss nav { justify-self: end; margin: 0 }
-  .fuss::before { width: 154px }
-}
-@media (min-width:800px) and (max-width:1030px) {
-  .buehne:not(.tor) { padding-inline: 24px; column-gap: 22px }
-  .em-typ { display: none }
-  .em-eintrag { grid-template-columns: 0 minmax(0,1fr) auto }
-  .em-pfeil { width: 18px; margin-right: 12px }
 }
 @media (hover:hover) {
   .buehne .soziale a:hover { background: #ffffff24 }
-  .buehne .fuss a:hover { text-decoration: underline; text-underline-offset: 4px }
+  .buehne .fuss a:hover, .em-medien .knopf.em:hover .em-titel { text-decoration: underline; text-underline-offset: 3px }
+  .em-medien .knopf.em:hover { transform: none }
 }
 @media (hover:hover) and (prefers-reduced-motion:no-preference) {
-  .em-auswahl .knopf.em:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -10px #000b1b99 }
+  .em-angebote .knopf.em:hover { transform: translateY(-2px) }
   .knopf:hover .em-pfeil { transform: translateX(3px) }
 }
 @media (prefers-reduced-motion:reduce) {
