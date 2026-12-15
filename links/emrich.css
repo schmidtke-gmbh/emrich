@@ -1,0 +1,259 @@
+@font-face {
+  font-family: Montserrat;
+  font-weight: 500 800;
+  font-display: swap;
+  src: url("./assets/montserrat.woff2") format("woff2");
+}
+@font-face {
+  font-family: Roboto;
+  font-weight: 400 600;
+  font-display: swap;
+  src: url("./assets/roboto.woff2") format("woff2");
+}
+:root {
+  --navy: #042d5f;
+  --deep: #022146;
+  --gold: #c4b183;
+  --warm: #f4f1ec;
+  --muted: #3c5170;
+  --head: Montserrat, Arial, sans-serif;
+  --body: Roboto, Arial, sans-serif;
+  --radius: 18px;
+}
+* { box-sizing: border-box }
+html { background: var(--deep); -webkit-text-size-adjust: 100% }
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background:
+    radial-gradient(650px 600px at 68% 3%, #214978 0, transparent 53%),
+    linear-gradient(155deg, var(--navy), var(--deep) 72%, #021c3d);
+  color: white;
+  font: 400 1rem/1.35 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; touch-action: manipulation }
+a:focus-visible { outline: 3px solid #ffdc8d; outline-offset: 4px }
+.buehne:not(.tor) {
+  display: grid;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  width: 100%;
+  max-width: 576px;
+  margin: 0 auto;
+  padding: calc(env(safe-area-inset-top) + clamp(16px,5vw,25px)) clamp(13px,4.2vw,24px) max(env(safe-area-inset-bottom),12px);
+  grid-template-areas: 'profil' 'links' 'fuss';
+  grid-template-columns: minmax(0,1fr);
+}
+/* Das Porträt und der Pinselkreis sind ein Originalmotiv der Praxis. */
+.kopf {
+  grid-area: profil;
+  position: relative;
+  margin: 0;
+  padding: clamp(14px,4.5vw,26px) 0 0 6px;
+  text-align: left;
+}
+.kopf img.avatar {
+  position: absolute;
+  pointer-events: none;
+  right: -12%;
+  top: -4%;
+  width: 73%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: contain;
+  box-shadow: none;
+  border-radius: 0;
+  z-index: -1;
+  margin: 0;
+  mask-image: linear-gradient(black 69%,transparent 99%);
+}
+.kopf img.avatar:not([src$="/reset/tobias.webp"]):not([src$="/assets/tobias.webp"]) {
+  width: 43%; right: 2%; top: 8%; object-fit: cover; border-radius: 50%; mask-image: none;
+  box-shadow: 0 0 0 3px var(--gold);
+}
+.kopf h1 {
+  margin: 0; width: min-content;
+  display: block; color: white;
+  font: 750 clamp(2.15rem,10.3vw,3.8rem)/.99 var(--head);
+  letter-spacing: -.052em;
+}
+.kopf .reset {
+  display: block;
+  width: 100%;
+  background: linear-gradient(#c4b183,#c4b183) right center / 28% 1px no-repeat;
+  color: #dec58c;
+  margin-top: .68em;
+  letter-spacing: .29em;
+  font: 700 clamp(.82rem,3.88vw,1.42rem)/1.1 var(--head);
+}
+.kopf .bio {
+  width: 54%; margin: 12px 0 0; color: #edf2fb;
+  font: 400 clamp(.82rem,3.72vw,1.12rem)/1.4 var(--body);
+  opacity: 1; text-wrap: pretty; white-space: pre-line;
+}
+.buehne .soziale {
+  display: flex;
+  gap: clamp(5px,1.8vw,11px);
+  justify-content: flex-start;
+  align-items: center;
+  margin: clamp(12px,3.8vw,20px) 0 22px -2px;
+  padding: 0;
+}
+.buehne .soziale a {
+  width: 44px; height: 44px;
+  display: grid; place-items: center;
+  background: #ffffff0f;
+  border: 1px solid #ffffff50; border-radius: 50%; color: white;
+  transition: background-color .18s, transform .18s;
+}
+.soziale svg { width: 20px; height: 20px }
+.soziale a[aria-label="YouTube"] svg { width: 23px; height: 23px }
+.liste { display: contents }
+.em-auswahl {
+  grid-area: links;
+  display: grid; grid-template-columns: minmax(0,1fr);
+  gap: clamp(18px,4vw,25px);
+  align-content: start; min-width: 0;
+}
+.em-auswahl .em-kopf {
+  position: absolute; width: 1px; height: 1px;
+  margin: 0; clip-path: inset(50%); overflow: hidden;
+}
+.liste .knopf.em {
+  color: var(--navy); background: white; border-radius: var(--radius);
+  display: block; margin: 0; padding: 0; text-align: left; min-height: 0;
+  box-shadow: 0 8px 26px -10px #000b1b66;
+  transition: transform .2s, box-shadow .2s;
+}
+.em-eintrag {
+  display: grid;
+  grid-template-columns: auto minmax(0,1fr) auto;
+  grid-template-rows: auto 1fr;
+  align-items: center; position: relative; height: 100%;
+  border-radius: inherit; overflow: hidden;
+}
+.em-film, .em-praxis > img {
+  grid-area: 1/1/2/-1; display: block; width: 100%;
+  aspect-ratio: 16/9; overflow: hidden;
+}
+.em-praxis > img { object-fit: cover; object-position: center 27% }
+.em-film { background: var(--deep) }
+.em-film img {
+  display: block; width: 100%; height: 100%; object-fit: contain;
+}
+.em-play { display: none }
+.em-typ {
+  display: grid; place-items: center; color: #d51214;
+  grid-area: 2/1/3/2; margin-left: 16px;
+}
+.em-typ svg { width: 26px; height: 26px }
+.em-praxis .em-typ { color: #92733d }
+.em-text { min-width: 0; grid-area: 2/2/3/3; padding: 15px 12px 16px }
+.em-titel, .em-sub { display: block; overflow-wrap: anywhere; text-wrap: pretty }
+.em-titel {
+  color: inherit; font: 700 clamp(1.02rem,4.35vw,1.22rem)/1.22 var(--head);
+  letter-spacing: -.032em;
+}
+.em-sub {
+  margin-top: 5px; font: 400 clamp(.89rem,3.8vw,1.04rem)/1.32 var(--body);
+  color: var(--muted);
+}
+.em-pfeil {
+  width: 21px; height: 21px; color: var(--navy);
+  grid-area: 2/3/3/4; margin-right: 16px; transition: transform .2s;
+}
+.em-praxis { background: var(--warm) }
+.em-auswahl .knopf:has(.em-kanal) { grid-column: 1/-1 }
+.em-kanal {
+  display: flex; background: linear-gradient(110deg,#ddc896,#c4b183);
+  justify-content: center; gap: 12px;
+  min-height: 58px; color: var(--deep); padding: 3px 14px;
+}
+.em-kanal .em-text { padding: 8px 0 }
+.em-kanal .em-titel { font-size: clamp(.95rem,4vw,1.1rem); letter-spacing: -.02em }
+.em-kanal > svg:first-child { width: 26px; height: 26px }
+.em-kanal .em-pfeil { display: none }
+.buehne .fuss {
+  grid-area: fuss;
+  display: grid; justify-items: center; gap: 0;
+  color: #cad7e6; margin: 35px 0 0; opacity: 1;
+  font: 400 .86rem/1.2 var(--body);
+}
+.fuss::before {
+  content: ""; display: block;
+  width: 140px; aspect-ratio: 470/124;
+  background: url("./assets/emrich.webp") center/contain no-repeat;
+}
+.buehne .fuss nav { display: flex; justify-content: center; gap: 22px; margin-top: 8px }
+.buehne .fuss a { display: grid; place-items: center; min-height: 44px; padding: 0 6px }
+@media (max-width: 369px) {
+  .kopf .bio { width: 54%; font-size: clamp(.74rem,3.7vw,.85rem) }
+  .em-typ { margin-left: 12px }
+  .em-typ svg { width: 21px; height: 21px }
+  .em-eintrag .em-text { padding: 13px 10px }
+  .em-pfeil { width: 17px; margin-right: 12px }
+  .em-sub { font-size: .85rem }
+  .em-kanal { padding: 0 10px }
+}
+@media (min-width: 800px) {
+  body { background: radial-gradient(ellipse 75% 650px at 20% 20%,#1d4571,transparent 70%), linear-gradient(135deg,#032854,#022146 78%) }
+  .buehne:not(.tor) {
+    max-width: 1220px;
+    grid-template-columns: minmax(0,.84fr) minmax(0,2fr);
+    grid-template-areas: "profil links" "fuss fuss";
+    column-gap: clamp(24px,4vw,72px); padding: clamp(34px,5vw,64px) 36px 35px;
+  }
+  .kopf { text-align: center; padding: 0; align-self: center }
+  .kopf img.avatar {
+    position: relative; display: block; width: 121%;
+    margin: -7% 0 -12% 50%; right: auto; top: auto;
+    transform: translateX(-49%);
+    mask-image: linear-gradient(black 61%,transparent 89%);
+  }
+  .kopf img.avatar:not([src$="/reset/tobias.webp"]):not([src$="/assets/tobias.webp"]) {
+    width: 58%; margin: 0 auto 30px; transform: none;
+  }
+  .kopf h1 {
+    width: 100%; font-size: clamp(1.65rem,3.22vw,2.72rem);
+    letter-spacing: -.05em;
+  }
+  .kopf .reset {
+    width: 185px; font-size: 1rem; margin: .97em auto 0;
+    letter-spacing: .33em; padding-left: .33em;
+    background: linear-gradient(var(--gold),var(--gold)) left center / 21% 1px no-repeat,
+                linear-gradient(var(--gold),var(--gold)) right center / 21% 1px no-repeat;
+  }
+  .kopf .bio { width: 100%; font-size: clamp(.98rem,1.4vw,1.125rem); margin: 17px auto 0 }
+  .buehne .soziale { justify-content: center; margin: 20px 0 0; gap: 13px }
+  .em-auswahl { grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(16px,1.8vw,24px) }
+  .em-titel { font-size: clamp(1.01rem,1.45vw,1.145rem) }
+  .em-sub { font-size: clamp(.88rem,1.18vw,.98rem) }
+  .buehne .fuss {
+    grid-template-columns: 1fr 1fr; align-items: center;
+    justify-items: start; width: 100%;
+    margin: 46px 0 0; padding-top: 22px; border-top: 1px solid #ffffff29;
+  }
+  .buehne .fuss nav { justify-self: end; margin: 0 }
+  .fuss::before { width: 154px }
+}
+@media (min-width:800px) and (max-width:1030px) {
+  .buehne:not(.tor) { padding-inline: 24px; column-gap: 22px }
+  .em-typ { display: none }
+  .em-eintrag { grid-template-columns: 0 minmax(0,1fr) auto }
+  .em-pfeil { width: 18px; margin-right: 12px }
+}
+@media (hover:hover) {
+  .buehne .soziale a:hover { background: #ffffff24 }
+  .buehne .fuss a:hover { text-decoration: underline; text-underline-offset: 4px }
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) {
+  .em-auswahl .knopf.em:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -10px #000b1b99 }
+  .knopf:hover .em-pfeil { transform: translateX(3px) }
+}
+@media (prefers-reduced-motion:reduce) {
+  .liste .knopf, .buehne .soziale a, .em-pfeil { transition: none }
+  .liste .knopf:is(:hover,:active), .buehne .soziale a:hover { transform: none }
+}
